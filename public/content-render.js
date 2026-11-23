@@ -151,7 +151,7 @@ function renderBadge(work) {
    assetPrefix: 下の階層のページ (/works/) から呼ぶときに画像パスへ足す前置き ('../') */
 function renderWorkCard(work, level = 3, { assetPrefix = '' } = {}) {
   const lines = [
-    `<article class="work-card${work.wide === true ? ' work-card--wide' : ''} reveal" data-work="${escapeHtml(work.id)}">`,
+    `<article class="work-card${work.wide === true ? ' work-card--wide' : ''} reveal" id="${escapeHtml(work.id)}" data-work="${escapeHtml(work.id)}">`,
     '  <div class="work-thumb">',
     `    <img src="${escapeHtml(assetPrefix + work.image)}" alt="${escapeHtml(work.imageAlt)}" loading="lazy">`,
     ...renderBadge(work),
