@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-20",
+  "updatedAt": "2026-11-22",
   "news": [
     {
       "id": "news-arena-peak",
@@ -131,8 +131,8 @@
       "kicker": "FEATURED",
       "titleJa": "代表作",
       "titleEn": "Featured Works",
-      "descJa": "受賞したハッカソンの作品と、世界観・物語・キャラクターから映像まで一貫して作ったオリジナルのアニメ作品。",
-      "descEn": "An award-winning hackathon film, and original anime works built from the ground up — worldbuilding, story, characters and film.",
+      "descJa": "受賞したハッカソンの作品、世界観・物語・キャラクターから映像まで一貫して作ったオリジナルのアニメ作品、そして実写のウェディングショートフィルム。",
+      "descEn": "An award-winning hackathon film, original anime works built from the ground up — worldbuilding, story, characters and film — and a live-action wedding short film.",
       "links": [],
       "lead": true
     },
@@ -202,6 +202,20 @@
           "href": "https://www.youtube.com/@ria_aicreator"
         }
       ]
+    },
+    {
+      "id": "commercial",
+      "hidden": false,
+      "orientation": "vertical",
+      "kicker": "COMMERCIAL",
+      "titleJa": "CM シリーズ",
+      "titleEn": "Commercial Series",
+      "descJa": "日本直販 AI CM AWARD（カニの CM コンテスト）への応募作。通販番組・演歌・高級広告・推し活・ミュージカル——同じ1つの商品を、毎回ちがう広告の型で見せています。",
+      "descEn": "Entries for the Nihon Chokuhan AI CM AWARD, a contest for snow-crab commercials. A TV-shopping show, enka, a luxury ad, fan culture, a musical — one product, told through a different kind of ad every time.",
+      "links": [],
+      "linksNoteJa": "コンテストの概要（AILand Studio）",
+      "linksNoteEn": "About the contest (AILand Studio)",
+      "linksNoteHref": "https://www.ailandstudio.com/competitions/crab-cm-award"
     }
   ],
   "works": [
@@ -291,6 +305,36 @@
         {
           "labelKey": "lnk-post",
           "href": "https://x.com/ria_aicreator/status/2023005421657887051",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-she-said-yes",
+      "hidden": false,
+      "series": "featured",
+      "wide": true,
+      "image": "assets/works/she-said-yes.jpg",
+      "imageAlt": "She Said Yes 岬の空撮のサムネイル",
+      "badgeType": "default",
+      "badgeJa": "Framia で制作",
+      "badgeEn": "Made with Framia",
+      "metaJa": "2026 — WEDDING SHORT FILM (2分24秒)",
+      "metaEn": "2026 — WEDDING SHORT FILM (2 min 24 sec)",
+      "title": "She Said Yes",
+      "descJa": "海に突き出た岬で、ソウタがメイにプロポーズする。ウェディングプランナーとして働いていた経験を活かして作った、約2分半のウェディングショートフィルム。人物・場所・動画・曲はすべて Framia のキャンバスで生成し（Seedream 5.5・Seedance 2.5・Suno v6）、14の生成ブロックのうち10は、簡単な3Dのプレビズでカメラと立ち位置を先に決めてから生成しました。2026年11月22日（いい夫婦の日）公開。",
+      "descEn": "Sota proposes to Mei on a cape jutting out into the sea. A wedding short film of about two and a half minutes, drawing on my years as a wedding planner. Characters, locations, video and music were all generated on a Framia canvas (Seedream 5.5, Seedance 2.5, Suno v6); 10 of the 14 generated blocks were staged first in a simple 3D previz to set the camera and blocking. Released on November 22, 2026 — Good Couples' Day in Japan.",
+      "links": [
+        {
+          "labelKey": "lnk-yt",
+          "href": "https://www.youtube.com/watch?v=Mj-mUICxdDQ",
+          "labelJa": "YouTubeで観る →",
+          "labelEn": "Watch on YouTube →"
+        },
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2124412576310153264",
           "labelJa": "作品ポストを見る →",
           "labelEn": "View post →"
         }
@@ -608,6 +652,146 @@
           "href": "https://youtu.be/aMS7Mc93MsI",
           "labelJa": "YouTubeで観る →",
           "labelEn": "Watch on YouTube →"
+        }
+      ]
+    },
+    {
+      "id": "w-cm-wakeari-musical",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-musical-wakeari.jpg",
+      "imageAlt": "訳ありで、いいじゃない。 サムネイル",
+      "metaJa": "2026 — CM (61秒)",
+      "metaEn": "2026 — COMMERCIAL (61 sec)",
+      "title": "訳ありで、いいじゃない。〜Penny's ミュージカル〜",
+      "descJa": "Penny's House の3人のミュージカル、その2。前半はしっとりしたバラード、後半はディスコ。",
+      "descEn": "The second Penny's House musical: a quiet ballad that turns into disco.",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2123914288910004514",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-cm-pon-musical",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-musical-pon.jpg",
+      "imageAlt": "ポンッと、ぎっしり！ サムネイル",
+      "metaJa": "2026 — CM (62秒)",
+      "metaEn": "2026 — COMMERCIAL (62 sec)",
+      "title": "ポンッと、ぎっしり！〜Penny's ミュージカル〜",
+      "descJa": "Penny's House の3人で作った、カニのミュージカル。",
+      "descEn": "A snow-crab musical starring the three of Penny's House.",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2121875851616903560",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-cm-oshigani",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-oshigani.jpg",
+      "imageAlt": "推しガニ。 サムネイル",
+      "metaJa": "2026 — CM (36秒)",
+      "metaEn": "2026 — COMMERCIAL (36 sec)",
+      "title": "推しガニ。〜推せる太さ〜",
+      "descJa": "推しが届いた。しかも太い。ステラの推し活の形で見せる CM。",
+      "descEn": "My fave just arrived — and it's thick. Stella's take, in the style of fan culture.",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2121377573334593594",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-cm-shoujiki",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-shoujiki.jpg",
+      "imageAlt": "正直に申し上げます。 サムネイル",
+      "metaJa": "2026 — CM (34秒)",
+      "metaEn": "2026 — COMMERCIAL (34 sec)",
+      "title": "正直に申し上げます。",
+      "descJa": "平成の通販番組の社長が、「訳あり」を正直に打ち明ける。",
+      "descEn": "The president of a Heisei-era TV-shopping show honestly confesses why the crab is \"wake-ari\" (discounted for a reason).",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2119724174419558827",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-cm-luxury",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-luxury.jpg",
+      "imageAlt": "訳ありラグジュアリー サムネイル",
+      "metaJa": "2026 — CM (35秒)",
+      "metaEn": "2026 — COMMERCIAL (35 sec)",
+      "title": "訳ありラグジュアリー",
+      "descJa": "高級ブランドの広告……のはずが？ ペニーの「訳ありラグジュアリー」。",
+      "descEn": "A luxury-brand ad... or is it? Penny's \"wake-ari luxury\".",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2119603378640630092",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-cm-matte",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-matte.jpg",
+      "imageAlt": "待て。 サムネイル",
+      "metaJa": "2026 — CM (35秒)",
+      "metaEn": "2026 — COMMERCIAL (35 sec)",
+      "title": "待て。〜解凍するだけで、ごちそう〜",
+      "descJa": "届いたカニを前に、ガブが「待て」をする。解凍するだけで、ごちそう。",
+      "descEn": "Gav has to \"wait\" in front of the crab that just arrived — all it needs is thawing.",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2119342700629819776",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-cm-enka",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-enka.jpg",
+      "imageAlt": "演歌「訳あり」 サムネイル",
+      "metaJa": "2026 — CM (37秒)",
+      "metaEn": "2026 — COMMERCIAL (37 sec)",
+      "title": "演歌「訳あり」〜でも中身は、ぎっしり〜",
+      "descJa": "訳ありのカニを、演歌の型で歌い上げる CM。",
+      "descEn": "A snow-crab commercial sung as an enka ballad.",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2119244864739242104",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
         }
       ]
     },

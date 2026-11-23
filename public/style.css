@@ -886,6 +886,9 @@ a.series-links-note:hover{ color: #dcd8e6; }
 }
 .work-post blockquote.twitter-tweet a{ color: #b9aef5; word-break: break-all; }
 .works-grid.vertical .work-thumb{ aspect-ratio: 9 / 16; }
+/* wide: 横長 (21:9) の作品を段いっぱいに大きく置く */
+.works-grid > .work-card--wide{ grid-column: 1 / -1; }
+.work-card--wide .work-thumb{ aspect-ratio: 21 / 9; }
 .works-grid.vertical .work-thumb::after{
   background: linear-gradient(180deg, transparent 70%, rgba(10,10,17,.55));
 }
