@@ -12,9 +12,10 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    // /api/* だけ Worker が処理し、それ以外は今まで通り静的アセットを返す
-    "run_worker_first": ["/api/*"]
+    // API と時限公開サムネイルは Worker が処理する。
+    "run_worker_first": ["/api/*", "/assets/works/you-are-the-carnival.jpg"]
   },
+  "rules": [{ "type": "Data", "globs": ["**/you-are-the-carnival.jpg"], "fallthrough": true }],
   "kv_namespaces": [
     {
       "binding": "SITE_CONTENT",

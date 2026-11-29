@@ -561,12 +561,52 @@ main, .site-header, .site-footer{ position: relative; z-index: 1; }
   color: var(--gold);
   margin-bottom: 8px;
 }
+.work-title-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
 .work-title{
+  flex: 1 1 6em;
+  min-width: 0;
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: .06em;
-  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.work-icon-links{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-left: auto;
+  gap: 6px;
+}
+.work-icon-link{
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+.work-icon-link:focus-visible{
+  outline: 1px solid var(--gold-dim);
+  outline-offset: 2px;
+}
+.visually-hidden{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .work-desc{
   font-size: .85rem;
@@ -610,26 +650,14 @@ main, .site-header, .site-footer{ position: relative; z-index: 1; }
 .work-details[open] .work-toggle-open{ display: none; }
 .work-details[open] .work-toggle-close{ display: inline; }
 .work-details .work-desc{ margin: 10px 0 0; }
-.work-link{
-  display: inline-block;
-  margin-right: 18px;
+.work-post-note{
+  margin: 8px 0 0;
   font-size: .8rem;
-  letter-spacing: .1em;
-  text-decoration: none;
-  /* ヒーローと同じ白銀の光沢 (silver-text と同系) */
-  background: linear-gradient(178deg,
-    #ffffff 0%,
-    #f5f4fa 34%,
-    #cfcddd 52%,
-    #a7a5ba 66%,
-    #e6e4f0 84%,
-    #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transition: opacity .3s;
+  line-height: 1.7;
+  color: var(--muted);
 }
-.work-link:hover{ opacity: .75; }
+.work-post-note a{ color: #dcd8e6; }
+.work-post-note a:hover{ color: var(--gold); }
 
 /* --- Works: シリーズごとのまとまり (Penny's House / NiL / その他) --- */
 .works-body{
@@ -714,24 +742,29 @@ main, .site-header, .site-footer{ position: relative; z-index: 1; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  text-decoration: none;
   font-family: var(--font-en);
   font-weight: 400;
   font-size: .78rem;
   letter-spacing: .08em;
+  padding: 8px 14px 8px 12px;
+}
+.series-link,
+.work-icon-link{
+  text-decoration: none;
   color: #dcd8e6;
   background: rgba(20,20,31,.72);
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 8px 14px 8px 12px;
   transition: transform .35s, border-color .35s, box-shadow .35s;
 }
-.series-link:hover{
+.series-link:hover,
+.work-icon-link:hover{
   transform: translateY(-2px);
   border-color: var(--gold-dim);
   box-shadow: 0 10px 28px rgba(0,0,0,.4), 0 2px 18px rgba(231,200,122,.1);
 }
-.series-link svg{ flex: none; opacity: .92; }
+.series-link svg,
+.work-icon-link svg{ flex: none; opacity: .92; }
 .series-link-id{
   font-weight: 300;
   color: var(--muted);
@@ -1265,7 +1298,6 @@ a.series-links-note:hover{ color: #dcd8e6; }
   .works-grid.vertical .work-body{ padding: 16px 16px 18px; }
   .works-grid.vertical .work-title{ font-size: 1.05rem; }
   .works-grid.vertical .work-desc{ font-size: .8rem; }
-  .works-grid.vertical .work-link{ margin-right: 12px; }
   .works-grid.vertical .work-badge{ font-size: .68rem; padding: 4px 10px; left: 8px; bottom: 8px; }
   .series-head{ align-items: flex-start; }
   .series-links{ justify-content: flex-start; }

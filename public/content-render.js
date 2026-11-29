@@ -90,6 +90,20 @@ const visible = list => (Array.isArray(list) ? list : []).filter(item => item &&
 const i18nAttr = key => (key ? ` data-i18n="${escapeHtml(key)}"` : '');
 const indentBlock = (lines, indent) => lines.map(line => (line ? indent + line : line)).join('\n');
 
+const PUBLISH_AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/;
+function publishTime(value) {
+  if (typeof value !== 'string' || !PUBLISH_AT.test(value)) return NaN;
+  const date = Date.parse(`${value.slice(0, 10)}T00:00:00Z`);
+  if (!Number.isFinite(date) || new Date(date).toISOString().slice(0, 10) !== value.slice(0, 10)) return NaN;
+  return Date.parse(value);
+}
+
+export function isWorkPublished(work, now = Date.now()) {
+  return work?.publishAt === undefined || publishTime(work.publishAt) <= now;
+}
+
+const visibleWorks = (list, now = Date.now()) => visible(list).filter(work => isWorkPublished(work, now));
+
 /* ---------- NEWS ---------- */
 /* 先頭の NEWS_SHOWN 件だけ出し、残りは「もっと見る」で開く (2026-10-20 りあ指示「最大5行だけ表示し、残りは展開する形に」)。
    開閉は script.js が .news-list に is-open を付け外しする */
@@ -147,9 +161,44 @@ function renderBadge(work) {
 }
 
 /* ---------- WORKS ---------- */
+const WORK_ICON_HOSTS = {
+  'x.com': 'x',
+  'twitter.com': 'x',
+  'youtube.com': 'youtube',
+  'youtu.be': 'youtube',
+  'tiktok.com': 'tiktok',
+  'instagram.com': 'instagram'
+};
+const GLOBE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20Z M2 12h20 M12 2a4 10 0 1 0 0 20a4 10 0 1 0 0-20Z"></path></svg>';
+const stripLinkArrow = label => String(label ?? '').replace(/\s*→\s*$/u, '').trim();
+
+function renderWorkLinkIcon(href) {
+  let host;
+  try {
+    host = new URL(href, 'https://example.invalid').hostname;
+  } catch {
+    return GLOBE_ICON;
+  }
+  const domain = Object.keys(WORK_ICON_HOSTS).find(domain => host === domain || host.endsWith(`.${domain}`));
+  if (!domain) return GLOBE_ICON;
+  const { path } = LINK_ICONS[WORK_ICON_HOSTS[domain]];
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${path}"></path></svg>`;
+}
+
+function renderWorkLink(link) {
+  const label = escapeHtml(stripLinkArrow(link.labelJa) || link.href);
+  return [
+    `        <a class="work-icon-link" href="${escapeHtml(link.href)}" target="_blank" rel="noopener" title="${label}">`,
+    `          ${renderWorkLinkIcon(link.href)}`,
+    `          <span class="visually-hidden"${i18nAttr(link.labelKey)}>${label}</span>`,
+    '        </a>'
+  ].join('\n');
+}
+
 /* 作品カード1枚。シリーズでまとめる場合も、まとめない場合も同じ関数を使う
    assetPrefix: 下の階層のページ (/works/) から呼ぶときに画像パスへ足す前置き ('../') */
-function renderWorkCard(work, level = 3, { assetPrefix = '' } = {}) {
+function renderWorkCard(work, level = 3, { assetPrefix = '', inlinePosts = true } = {}) {
+  const links = visible(work.links);
   const lines = [
     `<article class="work-card${work.wide === true ? ' work-card--wide' : ''} reveal" id="${escapeHtml(work.id)}" data-work="${escapeHtml(work.id)}">`,
     '  <div class="work-thumb">',
@@ -158,8 +207,13 @@ function renderWorkCard(work, level = 3, { assetPrefix = '' } = {}) {
     '  </div>',
     '  <div class="work-body">',
     `    <p class="work-meta"${i18nAttr(work.metaEn ? `${work.id}-meta` : '')}>${escapeHtml(work.metaJa)}</p>`,
-    `    <h${level} class="work-title">${escapeHtml(work.title)}</h${level}>`
+    '    <div class="work-title-row">',
+    `      <h${level} class="work-title">${escapeHtml(work.title)}</h${level}>`
   ];
+  if (links.length) {
+    lines.push('      <div class="work-icon-links">', ...links.map(renderWorkLink), '      </div>');
+  }
+  lines.push('    </div>');
   /* 説明文は既定で閉じたアコーディオン (details/summary)。JSなしで開閉でき、
      閉じている間はカードの高さが揃う。開閉ラベルの出し分けは style.css 側。 */
   if (work.descJa) {
@@ -170,13 +224,8 @@ function renderWorkCard(work, level = 3, { assetPrefix = '' } = {}) {
       '        <span class="work-toggle-close" data-i18n="t-less">閉じる</span>',
       '      </summary>',
       `      <p class="work-desc"${i18nAttr(work.descEn ? `${work.id}-desc` : '')}>${sanitizeHtml(work.descJa)}</p>`,
+      ...(inlinePosts ? renderWorkPostLinks(work) : []),
       '    </details>'
-    );
-  }
-  for (const link of visible(work.links)) {
-    const key = link.labelEn ? link.labelKey || '' : '';
-    lines.push(
-      `    <a class="work-link" href="${escapeHtml(link.href)}" target="_blank" rel="noopener"${i18nAttr(key)}>${escapeHtml(link.labelJa)}</a>`
     );
   }
   lines.push('  </div>', '</article>');
@@ -214,6 +263,22 @@ function renderWorkPosts(work) {
   ].join('\n');
 }
 
+const POST_LABEL = /^(.+?)\s*の投稿\s*（(.+)）$/u;
+function renderWorkPostLinks(work) {
+  const posts = visible(work?.posts).filter(post => POST_HREF.test(String(post.href ?? '')));
+  if (!posts.length) return [];
+  const items = posts.map(post => {
+    const match = String(post.label ?? '').match(POST_LABEL);
+    const handle = String(post.href).split('/')[3];
+    return { href: post.href, name: match ? match[1] : String(post.label || `@${handle}`), note: match ? match[2] : '' };
+  });
+  const note = items.every(item => item.note && item.note === items[0].note) ? items[0].note : '';
+  const links = items.map(item =>
+    `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>`
+  );
+  return [`      <p class="work-post-note">${note ? `${escapeHtml(note)}：` : ''}${links.join('・')}</p>`];
+}
+
 /* ---------- WORKS: シリーズ ----------
    content.series = [{ id, kicker, titleJa, titleEn, descJa, descEn, orientation, links:[{icon,name,handle,href}] }]
    各作品の work.series にシリーズの id を入れると、そのシリーズの見出しの下にまとまる。
@@ -224,7 +289,7 @@ const seriesKey = value => String(value ?? '').trim();
 
 /** 表示する作品をシリーズごとに分ける */
 export function groupWorks(content) {
-  const works = visible(content?.works);
+  const works = visibleWorks(content?.works);
   const series = visible(content?.series);
   const groups = series
     .map(item => ({ series: item, works: works.filter(work => seriesKey(work.series) === item.id) }))
@@ -268,8 +333,10 @@ function renderSeriesBlock(series, works, other = false, { limit = 0, assetPrefi
   const vertical = series.orientation === 'vertical';
   /* トップページは1行 (4枚) の表示域のまま。あふれたシリーズは横にスライドして残りを見せる */
   const slider = limit > 0 && works.length > limit;
-  const gridClass = ['works-grid', vertical ? 'vertical' : '', series.columns === 2 ? 'cols-2' : '', series.lead === true && !slider ? 'lead-first' : '',
-    series.lead === true && !slider && renderWorkPosts(works[0]) ? 'lead-posts' : '', slider ? 'works-slider' : '']
+  const lead = !slider && (series.lead === true || (typeof series.lead === 'string' && series.lead === works[0].id));
+  const leadPosts = lead ? renderWorkPosts(works[0]) : '';
+  const gridClass = ['works-grid', vertical ? 'vertical' : '', series.columns === 2 ? 'cols-2' : '', lead ? 'lead-first' : '',
+    leadPosts ? 'lead-posts' : '', slider ? 'works-slider' : '']
     .filter(Boolean)
     .join(' ');
   const titleKey = other ? 't-works-other' : series.titleEn ? `series-${series.id}-title` : '';
@@ -284,8 +351,12 @@ function renderSeriesBlock(series, works, other = false, { limit = 0, assetPrefi
   if (series.descJa) lines.push(`      <p class="series-desc"${i18nAttr(descKey)}>${sanitizeHtml(series.descJa)}</p>`);
   lines.push('    </div>', ...renderSeriesLinks(series), '  </div>');
   /* lead のシリーズで1枚目に posts があれば、1枚目のカードの右 (同じ段) に投稿を置く */
-  const leadPosts = series.lead === true && !slider ? renderWorkPosts(works[0]) : '';
-  const cards = indentBlock(works.map((work, i) => renderWorkCard(work, 4, { assetPrefix }) + (i === 0 && leadPosts ? '\n\n' + leadPosts : '')).join('\n\n').split('\n'), slider ? '      ' : '    ');
+  const blocks = works.map((work, i) => {
+    const hasSeparatePosts = i === 0 && Boolean(leadPosts);
+    const card = renderWorkCard(work, 4, { assetPrefix, inlinePosts: !hasSeparatePosts });
+    return hasSeparatePosts ? `${card}\n\n${leadPosts}` : card;
+  });
+  const cards = indentBlock(blocks.join('\n\n').split('\n'), slider ? '      ' : '    ');
   if (slider) {
     /* 送りボタンは script.js がクリックを拾う (再描画されても効くよう document で委譲) */
     lines.push(
@@ -408,11 +479,11 @@ export function buildEnDict(content) {
     if (key && value) dict[key] = sanitizeHtml(value);
   };
   for (const item of visible(content?.news)) set(item.id, item.bodyEn);
-  for (const work of visible(content?.works)) {
+  for (const work of visibleWorks(content?.works)) {
     set(`${work.id}-badge`, String(work.badgeEn ?? '').replace(/^🏆\s*/u, ''));
     set(`${work.id}-meta`, work.metaEn);
     set(`${work.id}-desc`, work.descEn);
-    for (const link of visible(work.links)) set(link.labelKey, link.labelEn);
+    for (const link of visible(work.links)) set(link.labelKey, stripLinkArrow(link.labelEn));
   }
   for (const item of visible(content?.series)) {
     set(`series-${item.id}-title`, item.titleEn);
@@ -443,7 +514,7 @@ export const SECTIONS = [
 ];
 
 /* ---------- バリデーション (Worker の PUT / ビルド時に使う) ---------- */
-export function validateContent(content) {
+export function validateContent(content, { requireVisibleWorks = true } = {}) {
   const errors = [];
   const req = (cond, message) => { if (!cond) errors.push(message); };
 
@@ -479,6 +550,7 @@ export function validateContent(content) {
     }
     req(work && typeof work.title === 'string' && work.title.trim() !== '', `works[${i}]: title が必要です`);
     req(work && typeof work.image === 'string' && work.image.trim() !== '', `works[${i}]: image が必要です`);
+    req(work?.publishAt === undefined || Number.isFinite(publishTime(work.publishAt)), `works[${i}]: publishAt はタイムゾーン付きの ISO 8601 日時である必要があります`);
     req(work?.series === undefined || work?.series === null || typeof work.series === 'string', `works[${i}]: series は文字列 (シリーズの id) である必要があります`);
     req(work?.badgeType === undefined || work?.badgeType === '' || BADGE_TYPES.has(work.badgeType), `works[${i}]: badgeType は award / honor / default のいずれか`);
     req(work?.links === undefined || Array.isArray(work.links), `works[${i}]: links は配列である必要があります`);
@@ -519,7 +591,7 @@ export function validateContent(content) {
   });
 
   req(visible(content.news).length > 0 || content.news.length === 0, 'news の検証に失敗しました');
-  req(visible(content.works).length > 0, 'works は最低1件、表示状態のものが必要です');
+  req(!requireVisibleWorks || visible(content.works).length > 0, 'works は最低1件、表示状態のものが必要です');
 
   return errors;
 }

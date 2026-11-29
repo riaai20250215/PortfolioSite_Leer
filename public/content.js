@@ -10,7 +10,7 @@
 import { SECTIONS, buildEnDict, validateContent } from './content-render.js';
 
 const API_ENDPOINT = '/api/content';
-const STATIC_ENDPOINT = 'content.json';
+const STATIC_ENDPOINT = '/content.json';
 
 /* 管理画面 (leer-creative-archive) からのプレビュー用 postMessage を受け付けるオリジン */
 const PREVIEW_ORIGINS = [
@@ -30,7 +30,7 @@ const normalize = html =>
 
 /** content を DOM に反映する。変化がないセクションには触らない。 */
 export function applyContent(content) {
-  const problems = validateContent(content);
+  const problems = validateContent(content, { requireVisibleWorks: false });
   if (problems.length) {
     console.warn('[leer] content の検証に失敗したため静的HTMLを維持します:', problems);
     return false;

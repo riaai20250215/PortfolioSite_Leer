@@ -25,6 +25,9 @@ const scriptPath = path.join(root, 'public/script.js');
 
 const content = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
 const errors = validateContent(content);
+if (Array.isArray(content?.works) && content.works.some(work => work?.publishAt !== undefined)) {
+  errors.push('publishAt 付きの作品は静的な public/content.json に置けません');
+}
 if (errors.length) {
   console.error('content.json の検証に失敗しました:');
   for (const message of errors) console.error(`  - ${message}`);

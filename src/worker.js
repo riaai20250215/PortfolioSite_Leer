@@ -1,7 +1,7 @@
 /* =====================================================
    りあ / Leer — Official Site Worker
    ---------------------------------------------------
-   静的アセット配信 (assets) はそのまま。ここでは /api/* だけを処理する。
+   /api/* と時限公開のサムネイルを処理する。
 
      GET  /api/content   … KV に保存された最新コンテンツ (無ければ同梱の content.json)
      PUT  /api/content   … 管理画面からの保存 (要認証)
@@ -16,9 +16,10 @@
 
    どちらも未設定なら PUT は 503 を返す = 書き込み口が開きっぱなしにならない。
    ===================================================== */
-import { validateContent } from '../public/content-render.js';
+import { isWorkPublished, validateContent } from '../public/content-render.js';
 
 const KV_KEY = 'site-content';
+const TIMED_THUMBNAIL = '/assets/works/you-are-the-carnival.jpg';
 const DEFAULT_ORIGINS = [
   /^https:\/\/leer-creative-archive\.[a-z0-9-]+\.workers\.dev$/i,
   /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i
@@ -27,6 +28,7 @@ const DEFAULT_ORIGINS = [
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === TIMED_THUMBNAIL) return getTimedThumbnail(request, env);
     if (!url.pathname.startsWith('/api/')) {
       // run_worker_first の設定次第ではここに来ないが、来ても静的アセットへ委譲する
       return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
@@ -64,28 +66,64 @@ export default {
 };
 
 /* ---------- GET ---------- */
-async function getContent(request, env, cors) {
-  const headers = { ...cors, 'cache-control': 'no-store' };
+async function readContent(request, env) {
   if (env.SITE_CONTENT) {
-    const stored = await env.SITE_CONTENT.get(KV_KEY);
-    if (stored) {
-      return new Response(stored, {
-        headers: { ...headers, 'content-type': 'application/json; charset=utf-8', 'x-content-source': 'kv', etag:await revision(stored) }
-      });
-    }
+    const body = await env.SITE_CONTENT.get(KV_KEY);
+    if (body) return { body, source: 'kv' };
   }
   // KV が未設定 / 未保存ならリポジトリ同梱の content.json を返す
+  const body = await readStaticContent(request, env);
+  return body === null ? null : { body, source: 'static' };
+}
+
+async function readStaticContent(request, env) {
   if (env.ASSETS) {
     const assetUrl = new URL('/content.json', request.url);
-    const asset = await env.ASSETS.fetch(new Request(assetUrl, { method: 'GET' }));
-    if (asset.ok) {
-      const body=await asset.text();
-      return new Response(body, {
-        headers: { ...headers, 'content-type': 'application/json; charset=utf-8', 'x-content-source': 'static', etag:await revision(body) }
-      });
+    const asset = await env.ASSETS.fetch(new Request(assetUrl));
+    if (asset.ok) return asset.text();
+  }
+  return null;
+}
+
+async function getContent(request, env, cors) {
+  const headers = { ...cors, 'cache-control': 'private, no-store', vary: 'Origin, Authorization, Cf-Access-Jwt-Assertion' };
+  const result = await readContent(request, env);
+  if (!result) return json({ ok: false, error: 'content が見つかりません' }, 404, headers);
+
+  let { body } = result;
+  const hasCredentials = request.headers.has('authorization') || request.headers.has('cf-access-jwt-assertion');
+  if (!hasCredentials || !(await authorize(request, env)).ok) {
+    try {
+      const content = JSON.parse(body);
+      const now = Date.now();
+      const works = content.works.filter(work => isWorkPublished(work, now));
+      if (works.length !== content.works.length) body = JSON.stringify({ ...content, works });
+    } catch {
+      return json({ ok: false, error: 'content を解析できませんでした' }, 500, headers);
     }
   }
-  return json({ ok: false, error: 'content が見つかりません' }, 404, headers);
+  return new Response(body, {
+    headers: { ...headers, 'content-type': 'application/json; charset=utf-8', 'x-content-source': result.source, etag: await revision(body) }
+  });
+}
+
+async function getTimedThumbnail(request, env) {
+  const headers = { 'cache-control': 'no-store' };
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { ...headers, allow: 'GET, HEAD' } });
+  }
+
+  const stored = await env.SITE_CONTENT?.get(KV_KEY, 'json');
+  const work = stored?.works?.find(item => item?.id === 'w-you-are-the-carnival');
+  if (!work?.publishAt || work.hidden === true || !isWorkPublished(work)) {
+    return new Response(null, { status: 404, headers });
+  }
+
+  // 画像は静的アセットに含めず、公開条件を満たしたリクエストだけに返す。
+  const { default: image } = await import('./assets/works/you-are-the-carnival.jpg');
+  return new Response(request.method === 'HEAD' ? null : image, {
+    headers: { ...headers, 'content-type': 'image/jpeg', 'content-length': String(image.byteLength) }
+  });
 }
 
 /* ---------- PUT ---------- */
@@ -111,9 +149,8 @@ async function putContent(request, env, cors, ctx) {
   const expected=request.headers.get('if-match');
   const previous = await env.SITE_CONTENT.get(KV_KEY);
   if(expected){
-    let current=previous;
-    if(!current){const response=await getContent(request,env,cors);current=await response.text();}
-    if(expected!==await revision(current))return json({ok:false,error:'別の画面で本番が更新されました。下書きを残して、本番から再読込してください。'},412,cors);
+    const current = previous || await readStaticContent(request, env);
+    if(!current || expected!==await revision(current))return json({ok:false,error:'別の画面で本番が更新されました。下書きを残して、本番から再読込してください。'},412,cors);
     if(JSON.stringify(JSON.parse(current))===JSON.stringify(payload))return json({ok:true,unchanged:true,savedAt:payload.savedAt||null,revision:await revision(current)},200,cors);
   }
   const now = new Date().toISOString();

@@ -23,6 +23,7 @@ AIクリエイター **りあ / Leer**([@ria_aicreator](https://x.com/ria_aicrea
   - `series` 配列 = WORKS のシリーズ見出し(`id` / `kicker` / `titleJa` / `titleEn` / `descJa` / `descEn` / `links[{icon,name,handle,href}]`)。`orientation: "vertical"` を付けると、そのシリーズだけサムネイルを 9:16 で並べ、見出しからカードまでブロックごと幅 820px に絞る(縦型動画用。スマホ幅では左サムネ・右本文の横並びになる)。`columns: 2` で2列(作品が2本のシリーズを大きく見せる用)
   - 各作品の `badgeType` = `award`(受賞: 金の金属ラベル・光が流れる+トロフィー+光の粒) / `honor`(ノミネート・選考通過: **銀の金属ラベル**+✦。金と同じ作りで輝きの強さだけ落とす) / `default`(参加・自主制作: 暗いピル)。未指定ならバッジ文が 🏆 で始まるときだけ award 扱い。🏆 はアイコンで示すので文字には入れない
   - 各作品の `series` にシリーズの `id` を入れるとその見出しの下にまとまる。`series` が無い作品は最後の「その他の作品」に入る(シリーズを1つも定義しなければ、従来どおりカードだけが並ぶ)
+  - 各作品の `publishAt` はタイムゾーン付きの ISO 8601 日時。時限公開の作品は配信対象外の `content.kv.json` に追加する。公開 API は指定時刻まで作品を除き、認証済みの GET は編集用に全件を返す。手順は[時限公開の作業ログ](work_logs/2026-11-29_robocani-timed-works.md)を参照
   - 管理画面の WORKS フォームには `series` の入力欄がまだ無い。シリーズの追加・所属の変更は管理画面の JSON 欄か、このファイルを直接編集する
 - `public/index.html` — ページの骨格 + `content.json` から生成した静的HTML(JSONが読めないときのフォールバック)
 - `public/works/index.html` — **作品一覧ページ(`/works/`)**。骨格は手書き、`<!--content:works-all:start-->` の中身は `npm run build` が生成する。1つ下の階層なので画像パスは `../assets/...`(レンダラ側で `assetPrefix` を足している)
