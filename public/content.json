@@ -1,7 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-13",
   "news": [
+    {
+      "id": "news-crab-cm-award",
+      "date": "2026-12-12",
+      "dateLabel": "2026.12",
+      "category": "AWARD",
+      "award": true,
+      "hidden": false,
+      "bodyJa": "日本直販 AI CM AWARD（AILand Studio）で、Penny's House の3人による CM『待て。〜解凍するだけで、ごちそう〜』が<strong>準グランプリ</strong>を受賞しました。<a href=\"https://x.com/AILAND_STUDIO/status/2131676668444262561\" target=\"_blank\" rel=\"noopener\">結果発表</a>",
+      "bodyEn": "\"Matte. (Wait.)\", a commercial starring the three of Penny's House, won the <strong>Runner-up Grand Prix</strong> at the Nihon Chokuhan AI CM AWARD (AILand Studio). <a href=\"https://x.com/AILAND_STUDIO/status/2131676668444262561\" target=\"_blank\" rel=\"noopener\">Results</a>"
+    },
     {
       "id": "news-arena-peak",
       "date": "2026-10-19",
@@ -210,8 +220,8 @@
       "kicker": "COMMERCIAL",
       "titleJa": "CM シリーズ",
       "titleEn": "Commercial Series",
-      "descJa": "日本直販 AI CM AWARD（カニの CM コンテスト）への応募作。通販番組・演歌・高級広告・推し活・ミュージカル——同じ1つの商品を、毎回ちがう広告の型で見せています。",
-      "descEn": "Entries for the Nihon Chokuhan AI CM AWARD, a contest for snow-crab commercials. A TV-shopping show, enka, a luxury ad, fan culture, a musical — one product, told through a different kind of ad every time.",
+      "descJa": "日本直販 AI CM AWARD（カニの CM コンテスト）への応募作。『待て。〜解凍するだけで、ごちそう〜』が準グランプリを受賞しました。通販番組・演歌・高級広告・推し活・ミュージカル——同じ1つの商品を、毎回ちがう広告の型で見せています。",
+      "descEn": "Entries for the Nihon Chokuhan AI CM AWARD, a contest for snow-crab commercials. \"Matte. (Wait.)\" won the Runner-up Grand Prix. A TV-shopping show, enka, a luxury ad, fan culture, a musical — one product, told through a different kind of ad every time.",
       "links": [],
       "linksNoteJa": "コンテストの概要（AILand Studio）",
       "linksNoteEn": "About the contest (AILand Studio)",
@@ -656,6 +666,29 @@
       ]
     },
     {
+      "id": "w-cm-matte",
+      "hidden": false,
+      "series": "commercial",
+      "image": "assets/works/crab-matte.jpg",
+      "imageAlt": "待て。 サムネイル",
+      "metaJa": "2026 — CM (35秒)",
+      "metaEn": "2026 — COMMERCIAL (35 sec)",
+      "title": "待て。〜解凍するだけで、ごちそう〜",
+      "descJa": "届いたカニを前に、ガブが「待て」をする。解凍するだけで、ごちそう。日本直販 AI CM AWARD 準グランプリ受賞。",
+      "descEn": "Gav has to \"wait\" in front of the crab that just arrived — all it needs is thawing. Winner of the Runner-up Grand Prix at the Nihon Chokuhan AI CM AWARD.",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2119342700629819776",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ],
+      "badgeType": "award",
+      "badgeJa": "準グランプリ",
+      "badgeEn": "Runner-up Grand Prix"
+    },
+    {
       "id": "w-cm-wakeari-musical",
       "hidden": false,
       "series": "commercial",
@@ -750,26 +783,6 @@
         {
           "labelKey": "lnk-post",
           "href": "https://x.com/ria_aicreator/status/2119603378640630092",
-          "labelJa": "作品ポストを見る →",
-          "labelEn": "View post →"
-        }
-      ]
-    },
-    {
-      "id": "w-cm-matte",
-      "hidden": false,
-      "series": "commercial",
-      "image": "assets/works/crab-matte.jpg",
-      "imageAlt": "待て。 サムネイル",
-      "metaJa": "2026 — CM (35秒)",
-      "metaEn": "2026 — COMMERCIAL (35 sec)",
-      "title": "待て。〜解凍するだけで、ごちそう〜",
-      "descJa": "届いたカニを前に、ガブが「待て」をする。解凍するだけで、ごちそう。",
-      "descEn": "Gav has to \"wait\" in front of the crab that just arrived — all it needs is thawing.",
-      "links": [
-        {
-          "labelKey": "lnk-post",
-          "href": "https://x.com/ria_aicreator/status/2119342700629819776",
           "labelJa": "作品ポストを見る →",
           "labelEn": "View post →"
         }
@@ -995,6 +1008,15 @@
         "hidden": false,
         "bodyJa": "AI 映像ハッカソン ARENA PEAK ASIA（TapNow × CreatorLabo × KlingAI）で、TEAM ARS の『TALK BACK』が「日本地域賞」「入選賞」を受賞。人生で初めてのハッカソンで、脚本と動画生成を担当。",
         "bodyEn": "\"TALK BACK\" by TEAM ARS won the Arena Peak Japan Award and a Finalist Award at the AI film hackathon ARENA PEAK ASIA (TapNow × CreatorLabo × KlingAI). My first hackathon — I handled the screenplay and video generation."
+      },
+      {
+        "id": "tl-crab-cm",
+        "date": "2026.12",
+        "title": "待て。 🏆",
+        "award": true,
+        "hidden": false,
+        "bodyJa": "日本直販 AI CM AWARD「準グランプリ」受賞。Penny's House の3人で、同じカニの商品を毎回ちがう広告の型で見せる CM を10本制作した中の1本。",
+        "bodyEn": "Won the Runner-up Grand Prix at the Nihon Chokuhan AI CM AWARD — one of ten snow-crab commercials made with the three of Penny's House, each told through a different kind of ad."
       }
     ]
   },

@@ -275,6 +275,7 @@
     't-works-all-lead': 'Every work, grouped by series.',
     't-works-back': '\u2190 Back to home',
     /* content:en:start */
+    "news-crab-cm-award": "\"Matte. (Wait.)\", a commercial starring the three of Penny's House, won the <strong>Runner-up Grand Prix</strong> at the Nihon Chokuhan AI CM AWARD (AILand Studio). <a href=\"https://x.com/AILAND_STUDIO/status/2131676668444262561\" target=\"_blank\" rel=\"noopener\">Results</a>",
     "news-arena-peak": "\"TALK BACK\" (TEAM ARS) won the Arena Peak Japan Award and a Finalist Award at the AI film hackathon ARENA PEAK ASIA. <a href=\"https://x.com/ria_aicreator/status/2111806895304671305\" target=\"_blank\" rel=\"noopener\">Announcement</a>",
     "news-ai-creators": "Listed as a registered creator on \"AI Creators\", a platform connecting companies with AI creators. <a href=\"https://en.ai-creators.tech/creators/leer/\" target=\"_blank\" rel=\"noopener\">Profile page</a>",
     "news-midnight-mart": "\"MIDNIGHT MART\", a Penny's House special, won the <strong>Horror Category Excellence Award</strong> at Super 30s Creation Cup 2026 (SousakuAI × Wan 3.0). <a href=\"https://x.com/sousakuai/status/2098399365194990061\" target=\"_blank\" rel=\"noopener\">Results post</a>",
@@ -339,6 +340,9 @@
     "w-lyric-rousoku-badge": "Original",
     "w-lyric-rousoku-meta": "2026 — LYRIC MOTION",
     "w-lyric-rousoku-desc": "A 3D lyric-motion video for \"Candle\". Music by Suno, typography with JIZURA by 852wa, visuals built in Three.js.",
+    "w-cm-matte-badge": "Runner-up Grand Prix",
+    "w-cm-matte-meta": "2026 — COMMERCIAL (35 sec)",
+    "w-cm-matte-desc": "Gav has to \"wait\" in front of the crab that just arrived — all it needs is thawing. Winner of the Runner-up Grand Prix at the Nihon Chokuhan AI CM AWARD.",
     "w-cm-wakeari-musical-meta": "2026 — COMMERCIAL (61 sec)",
     "w-cm-wakeari-musical-desc": "The second Penny's House musical: a quiet ballad that turns into disco.",
     "w-cm-pon-musical-meta": "2026 — COMMERCIAL (62 sec)",
@@ -349,8 +353,6 @@
     "w-cm-shoujiki-desc": "The president of a Heisei-era TV-shopping show honestly confesses why the crab is \"wake-ari\" (discounted for a reason).",
     "w-cm-luxury-meta": "2026 — COMMERCIAL (35 sec)",
     "w-cm-luxury-desc": "A luxury-brand ad... or is it? Penny's \"wake-ari luxury\".",
-    "w-cm-matte-meta": "2026 — COMMERCIAL (35 sec)",
-    "w-cm-matte-desc": "Gav has to \"wait\" in front of the crab that just arrived — all it needs is thawing.",
     "w-cm-enka-meta": "2026 — COMMERCIAL (37 sec)",
     "w-cm-enka-desc": "A snow-crab commercial sung as an enka ballad.",
     "w-trick-or-rewind-badge": "TapNow Project Entry",
@@ -373,7 +375,7 @@
     "series-lyric-motion-title": "Lyric Motion MV Series",
     "series-lyric-motion-desc": "3D lyric-motion videos for short, catchy songs — extruded letters and paper textures moving to every word.",
     "series-commercial-title": "Commercial Series",
-    "series-commercial-desc": "Entries for the Nihon Chokuhan AI CM AWARD, a contest for snow-crab commercials. A TV-shopping show, enka, a luxury ad, fan culture, a musical — one product, told through a different kind of ad every time.",
+    "series-commercial-desc": "Entries for the Nihon Chokuhan AI CM AWARD, a contest for snow-crab commercials. \"Matte. (Wait.)\" won the Runner-up Grand Prix. A TV-shopping show, enka, a luxury ad, fan culture, a musical — one product, told through a different kind of ad every time.",
     "series-commercial-note": "About the contest (AILand Studio)",
     "t-works-other": "Other Works",
     "prof-bio": "I create stories, films, and characters with AI as my creative partner, under the theme of \"moving people's hearts\". I love manga and anime, and encountering generative AI brought me back to creating. I aim for works that linger in your heart and become a small turning point.",
@@ -385,6 +387,7 @@
     "tl5-p": "Won the Best MV Award at SousakuAI Agent Creation Cup 2026 Vol.2 — the most competitive category.",
     "tl6-p": "Won the Horror Category Excellence Award at Super 30s Creation Cup 2026 (SousakuAI × Wan 3.0) — a first attempt at 3DCG found-footage horror, made as a Penny's House special.",
     "tl-talkback-p": "\"TALK BACK\" by TEAM ARS won the Arena Peak Japan Award and a Finalist Award at the AI film hackathon ARENA PEAK ASIA (TapNow × CreatorLabo × KlingAI). My first hackathon — I handled the screenplay and video generation.",
+    "tl-crab-cm-p": "Won the Runner-up Grand Prix at the Nihon Chokuhan AI CM AWARD — one of ten snow-crab commercials made with the three of Penny's House, each told through a different kind of ad.",
     "contact": "For work inquiries and collaborations, feel free to DM me on X.",
     /* content:en:end */
   };
