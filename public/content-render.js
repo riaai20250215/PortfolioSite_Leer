@@ -185,6 +185,23 @@ function renderWorkLinkIcon(href) {
   return `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${path}"></path></svg>`;
 }
 
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a.75.75 0 0 0 1.14.64l10.4-6.5a.75.75 0 0 0 0-1.28L9.14 4.86A.75.75 0 0 0 8 5.5Z"></path></svg>';
+const VIDEO_SRC = /^(?:\.\.\/)?[A-Za-z0-9_\/-]+\.(?:m3u8|mp4)$/;
+
+function workVideoSrc(work, assetPrefix = '') {
+  const src = work?.video?.src;
+  return typeof src === 'string' && VIDEO_SRC.test(src) ? assetPrefix + src : '';
+}
+
+function renderWorkPlayLink(work, src) {
+  return [
+    `        <button class="work-icon-link work-play-link" type="button" data-video="${escapeHtml(src)}" data-video-title="${escapeHtml(work.title)}" title="再生する">`,
+    `          ${PLAY_ICON}`,
+    '          <span class="visually-hidden" data-i18n="t-play">再生する</span>',
+    '        </button>'
+  ].join('\n');
+}
+
 function renderWorkLink(link) {
   const label = escapeHtml(stripLinkArrow(link.labelJa) || link.href);
   return [
@@ -199,19 +216,21 @@ function renderWorkLink(link) {
    assetPrefix: 下の階層のページ (/works/) から呼ぶときに画像パスへ足す前置き ('../') */
 function renderWorkCard(work, level = 3, { assetPrefix = '', inlinePosts = true } = {}) {
   const links = visible(work.links);
+  const video = workVideoSrc(work, assetPrefix);
   const lines = [
     `<article class="work-card${work.wide === true ? ' work-card--wide' : ''} reveal" id="${escapeHtml(work.id)}" data-work="${escapeHtml(work.id)}">`,
     '  <div class="work-thumb">',
     `    <img src="${escapeHtml(assetPrefix + work.image)}" alt="${escapeHtml(work.imageAlt)}" loading="lazy">`,
     ...renderBadge(work),
+    ...(video ? [`    <button class="work-play" type="button" data-video="${escapeHtml(video)}" data-video-title="${escapeHtml(work.title)}" aria-label="${escapeHtml(work.title)}を再生">${PLAY_ICON}</button>`] : []),
     '  </div>',
     '  <div class="work-body">',
     `    <p class="work-meta"${i18nAttr(work.metaEn ? `${work.id}-meta` : '')}>${escapeHtml(work.metaJa)}</p>`,
     '    <div class="work-title-row">',
     `      <h${level} class="work-title">${escapeHtml(work.title)}</h${level}>`
   ];
-  if (links.length) {
-    lines.push('      <div class="work-icon-links">', ...links.map(renderWorkLink), '      </div>');
+  if (links.length || video) {
+    lines.push('      <div class="work-icon-links">', ...(video ? [renderWorkPlayLink(work, video)] : []), ...links.map(renderWorkLink), '      </div>');
   }
   lines.push('    </div>');
   /* 説明文は既定で閉じたアコーディオン (details/summary)。JSなしで開閉でき、
@@ -385,7 +404,7 @@ const WORKS_PAGE_HREF = 'works/';
 export function renderWorks(content, indent = '      ') {
   const { groups, rest } = groupWorks(content);
   const options = { limit: SERIES_LIMIT };
-  const blocks = groups.map(group => renderSeriesBlock(group.series, group.works, false, options));
+  const blocks = groups.map(group => renderSeriesBlock(group.series, group.works, false, group.series.columns === 2 ? { limit: 0 } : options));
   if (rest.length) {
     if (groups.length) {
       blocks.push(renderSeriesBlock(OTHER_SERIES, rest, true, options));
@@ -557,6 +576,7 @@ export function validateContent(content, { requireVisibleWorks = true } = {}) {
     (Array.isArray(work?.links) ? work.links : []).forEach((link, j) => {
       req(link && isSafeUrl(link.href), `works[${i}].links[${j}]: href が不正です`);
     });
+    req(work?.video === undefined || (typeof work.video?.src === 'string' && VIDEO_SRC.test(work.video.src)), `works[${i}]: video.src はサイト内の .m3u8 か .mp4 の相対パスである必要があります`);
   });
 
   if (content.series !== undefined) {

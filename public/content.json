@@ -141,8 +141,8 @@
       "kicker": "FEATURED",
       "titleJa": "代表作",
       "titleEn": "Featured Works",
-      "descJa": "受賞したハッカソンの作品、世界観・物語・キャラクターから映像まで一貫して作ったオリジナルのアニメ作品、そして実写のウェディングショートフィルム。",
-      "descEn": "An award-winning hackathon film, original anime works built from the ground up — worldbuilding, story, characters and film — and a live-action wedding short film.",
+      "descJa": "受賞したハッカソンの作品、世界観・物語・キャラクターから映像まで一貫して作ったオリジナルのアニメ作品、実写のウェディングショートフィルム、そして実写の海辺に手描きアニメを重ねた短編。",
+      "descEn": "An award-winning hackathon film, original anime works built from the ground up — worldbuilding, story, characters and film — a live-action wedding short film, and a short that layers hand-drawn animation over live-action seaside footage.",
       "links": [],
       "lead": "w-talkback"
     },
@@ -321,10 +321,28 @@
       ]
     },
     {
+      "id": "w-light-leak",
+      "hidden": false,
+      "series": "featured",
+      "image": "assets/works/light-leak.jpg",
+      "imageAlt": "LIGHT LEAK 題の絵（緑と金の光の玉）",
+      "video": {
+        "src": "assets/works/light-leak/index.m3u8"
+      },
+      "badgeType": "default",
+      "badgeJa": "Higgsfield RUN:TIME 応募",
+      "badgeEn": "Higgsfield RUN:TIME Entry",
+      "metaJa": "2026 — SHORT FILM (1分29秒)",
+      "metaEn": "2026 — SHORT FILM (1 min 29 sec)",
+      "title": "LIGHT LEAK",
+      "descJa": "テーマは「緑」。Higgsfield の AI 映像ハッカソン「RUN:TIME」への応募作。亡くなった彼女が、カメラのレンズ越しにだけ見える——実写の海辺に、手描きアニメの彼女を重ねた約1分半の短編。映像はすべて Higgsfield の中で生成し（人物・場所・写真は Seedream 5.5、動画は Happy Wan）、曲は Suno で作りました。",
+      "descEn": "Theme: \"Green\". An entry for RUN:TIME, Higgsfield's AI film hackathon. A girl who is gone can be seen only through the lens of his camera — a short film of about a minute and a half that layers a hand-drawn anime girl over live-action seaside footage. All visuals were generated inside Higgsfield (Seedream 5.5 for characters, locations and photographs; Happy Wan for video), with original music made in Suno.",
+      "links": []
+    },
+    {
       "id": "w-she-said-yes",
       "hidden": false,
       "series": "featured",
-      "wide": true,
       "image": "assets/works/she-said-yes.jpg",
       "imageAlt": "She Said Yes 岬の空撮のサムネイル",
       "badgeType": "default",

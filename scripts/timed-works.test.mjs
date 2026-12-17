@@ -179,8 +179,8 @@ test('トップと作品一覧で、公開時刻に TALK BACK の X 投稿がカ
     const html = render(content);
     assert.match(html, /id="series-featured">[\s\S]*?<div class="works-grid cols-2">/);
     assert.deepEqual(
-      [...html.matchAll(/data-work="([^"]+)"/g)].slice(0, 5).map(match => match[1]),
-      [scheduled.id, 'w-talkback', 'w2', 'w5', 'w-she-said-yes']
+      [...html.matchAll(/data-work="([^"]+)"/g)].slice(0, 6).map(match => match[1]),
+      [scheduled.id, 'w-talkback', 'w2', 'w5', 'w-light-leak', 'w-she-said-yes']
     );
     const inside = html.match(talkBackCard)?.[0] ?? '';
     const note = inside.match(/<details class="work-details">[\s\S]*?<p class="work-desc"[^>]*>[^\n]*<\/p>\s*<p class="work-post-note">10\/18 受賞の報告：([^\n]+)<\/p>\s*<\/details>\s*<\/div>\s*<\/article>$/)?.[1];
@@ -193,7 +193,9 @@ test('トップと作品一覧で、公開時刻に TALK BACK の X 投稿がカ
     assert.doesNotMatch(inside, /twitter-tweet|class="work-posts|class="work-post-links/);
     for (const post of posts) assert.ok(!inside.replace(note, '').includes(post.href));
     assert.doesNotMatch(html, /<\/article>\s*<div class="work-posts reveal"/);
-    assert.match(html, /<article class="work-card work-card--wide reveal" id="w-she-said-yes"/);
+    assert.match(html, /<article class="work-card reveal" id="w-she-said-yes"/);
+    const lightLeak = html.match(/<article [^>]*data-work="w-light-leak">[\s\S]*?<\/article>/)?.[0] ?? '';
+    assert.equal([...lightLeak.matchAll(/data-video="(?:\.\.\/)?assets\/works\/light-leak\/index\.m3u8"/g)].length, 2);
   }
 });
 

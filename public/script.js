@@ -265,6 +265,7 @@
     /* 作品カードの説明文アコーディオン (content.json 由来ではないので手書き) */
     't-more': 'Read more',
     't-less': 'Close',
+    't-play': 'Play',
     /* NEWS の「もっと見る」(同上) */
     't-news-more': 'Show more',
     't-news-less': 'Show less',
@@ -299,6 +300,9 @@
     "w5-meta": "2026 — SHORT ANIME (approx. 10 min)",
     "w5-desc": "Rin, a humanoid girl, can derive the \"optimal answer\" more calmly than anyone. But does that answer truly reach anyone's heart? A human drama / sci-fi short about a girl who keeps growing as one existence. Produced over about a month.",
     "lnk-yt": "Watch on YouTube",
+    "w-light-leak-badge": "Higgsfield RUN:TIME Entry",
+    "w-light-leak-meta": "2026 — SHORT FILM (1 min 29 sec)",
+    "w-light-leak-desc": "Theme: \"Green\". An entry for RUN:TIME, Higgsfield's AI film hackathon. A girl who is gone can be seen only through the lens of his camera — a short film of about a minute and a half that layers a hand-drawn anime girl over live-action seaside footage. All visuals were generated inside Higgsfield (Seedream 5.5 for characters, locations and photographs; Happy Wan for video), with original music made in Suno.",
     "w-she-said-yes-badge": "Made with Framia",
     "w-she-said-yes-meta": "2026 — WEDDING SHORT FILM (2 min 24 sec)",
     "w-she-said-yes-desc": "Sota proposes to Mei on a cape jutting out into the sea. A wedding short film of about two and a half minutes, drawing on my years as a wedding planner. Characters, locations, video and music were all generated on a Framia canvas (Seedream 5.5, Seedance 2.5, Suno v6); 10 of the 14 generated blocks were staged first in a simple 3D previz to set the camera and blocking. Released on November 22, 2026 — Good Couples' Day in Japan.",
@@ -366,7 +370,7 @@
     "w6-desc": "An independent AI-produced music video. Two people pass each other across a neon heart, while \"the words you gave me\" keep glowing through the night.",
     "w7-desc": "My first serious work with generative video AI — an anime teaser submitted to PocketANIME World Competition. This is where my journey as an AI creator truly began.",
     "series-featured-title": "Featured Works",
-    "series-featured-desc": "An award-winning hackathon film, original anime works built from the ground up — worldbuilding, story, characters and film — and a live-action wedding short film.",
+    "series-featured-desc": "An award-winning hackathon film, original anime works built from the ground up — worldbuilding, story, characters and film — a live-action wedding short film, and a short that layers hand-drawn animation over live-action seaside footage.",
     "series-pennys-house-title": "Penny's House Series",
     "series-pennys-house-desc": "A 3DCG series about Penny, Stella and Gav sharing a house.<br>Vertical music videos and shorts, released under the BLANK ROOM label.",
     "series-nil-title": "NiL Series",
@@ -511,4 +515,67 @@
     if (document.hidden) stop(); else start();
   });
   start();
+})();
+
+(() => {
+  const HLS_SRC = '/assets/vendor/hls.min.js';
+  let dialog = null;
+  let video = null;
+  let hls = null;
+
+  const loadHls = () => window.Hls ? Promise.resolve(window.Hls) : new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = HLS_SRC;
+    s.onload = () => resolve(window.Hls);
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+
+  const build = () => {
+    dialog = document.createElement('dialog');
+    dialog.className = 'video-dialog';
+    dialog.innerHTML = '<button class="video-dialog-close" type="button" aria-label="閉じる">×</button><video controls playsinline preload="metadata"></video>';
+    document.body.appendChild(dialog);
+    video = dialog.querySelector('video');
+    dialog.querySelector('.video-dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => {
+      video.pause();
+      if (hls) { hls.destroy(); hls = null; }
+      video.removeAttribute('src');
+      video.load();
+      document.body.style.overflow = '';
+    });
+  };
+
+  const play = () => {
+    const p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  };
+
+  const open = (src, title) => {
+    if (!dialog) build();
+    dialog.setAttribute('aria-label', title || '');
+    document.body.style.overflow = 'hidden';
+    dialog.showModal();
+    if (!/\.m3u8$/.test(src)) { video.src = src; play(); return; }
+    loadHls().then(Hls => {
+      if (Hls && Hls.isSupported()) {
+        hls = new Hls();
+        hls.on(Hls.Events.MANIFEST_PARSED, play);
+        hls.loadSource(src);
+        hls.attachMedia(video);
+      } else {
+        video.src = src;
+        play();
+      }
+    }).catch(() => { video.src = src; play(); });
+  };
+
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-video]');
+    if (!trigger) return;
+    e.preventDefault();
+    open(trigger.dataset.video, trigger.dataset.videoTitle);
+  });
 })();
