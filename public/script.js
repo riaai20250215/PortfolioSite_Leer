@@ -276,6 +276,7 @@
     't-works-all-lead': 'Every work, grouped by series.',
     't-works-back': '\u2190 Back to home',
     /* content:en:start */
+    "news-two-candles": "The wedding film \"Two candles\" won the <strong>Heartfelt Category Award</strong> in the video division of Christmas Creation Cup 2026 (SousakuAI × MangamiAI). <a href=\"https://x.com/sousakuai/status/2136401580572483843\" target=\"_blank\" rel=\"noopener\">Results</a> / <a href=\"https://x.com/ria_aicreator/status/2136427037749600263\" target=\"_blank\" rel=\"noopener\">Announcement</a>",
     "news-crab-cm-award": "\"Matte. (Wait.)\", a commercial starring the three of Penny's House, won the <strong>Runner-up Grand Prix</strong> at the Nihon Chokuhan AI CM AWARD (AILand Studio). <a href=\"https://x.com/AILAND_STUDIO/status/2131676668444262561\" target=\"_blank\" rel=\"noopener\">Results</a>",
     "news-arena-peak": "\"TALK BACK\" (TEAM ARS) won the Arena Peak Japan Award and a Finalist Award at the AI film hackathon ARENA PEAK ASIA. <a href=\"https://x.com/ria_aicreator/status/2111806895304671305\" target=\"_blank\" rel=\"noopener\">Announcement</a>",
     "news-ai-creators": "Listed as a registered creator on \"AI Creators\", a platform connecting companies with AI creators. <a href=\"https://en.ai-creators.tech/creators/leer/\" target=\"_blank\" rel=\"noopener\">Profile page</a>",
@@ -300,6 +301,12 @@
     "w5-meta": "2026 — SHORT ANIME (approx. 10 min)",
     "w5-desc": "Rin, a humanoid girl, can derive the \"optimal answer\" more calmly than anyone. But does that answer truly reach anyone's heart? A human drama / sci-fi short about a girl who keeps growing as one existence. Produced over about a month.",
     "lnk-yt": "Watch on YouTube",
+    "w-two-candles-badge": "Heartfelt Category Award",
+    "w-two-candles-meta": "2026 — WEDDING FILM (8.5 min)",
+    "w-two-candles-desc": "Born on December 25, Yukino always felt a little lonely that her birthday was hidden behind Christmas. Five years ago on Christmas night, in a cake shop about to close, she and Shu reached for the last cake at the same moment — and it was his birthday too. Today they both turn thirty, and it is their wedding day. An eight-and-a-half-minute wedding film drawing on my years as a wedding planner. Winner of the Heartfelt Category Award (video division) at Christmas Creation Cup 2026 (SousakuAI × MangamiAI).",
+    "w-advent-karendar-badge": "Christmas Creation Cup 2026 Entry",
+    "w-advent-karendar-meta": "2026 — ANIMATION MV (3 min 9 sec)",
+    "w-advent-karendar-desc": "They can deliver presents to the Earth and even to the Moon — yet Himari can't write the word \"love\" to the one right beside her. Himari and Yuzu work at a post office among the stars, opening the doors of an advent calendar one by one as Christmas draws near. An animated music video that sets the flutter of a small romance to an original song, made mainly with Kling 4.5 Preview.",
     "w-light-leak-badge": "Higgsfield RUN:TIME Entry",
     "w-light-leak-meta": "2026 — SHORT FILM (1 min 29 sec)",
     "w-light-leak-desc": "Theme: \"Green\". An entry for RUN:TIME, Higgsfield's AI film hackathon. A girl who is gone can be seen only through the lens of his camera — a short film of about a minute and a half that layers a hand-drawn anime girl over live-action seaside footage. All visuals were generated inside Higgsfield (Seedream 5.5 for characters, locations and photographs; Happy Wan for video), with original music made in Suno.",
@@ -370,7 +377,7 @@
     "w6-desc": "An independent AI-produced music video. Two people pass each other across a neon heart, while \"the words you gave me\" keep glowing through the night.",
     "w7-desc": "My first serious work with generative video AI — an anime teaser submitted to PocketANIME World Competition. This is where my journey as an AI creator truly began.",
     "series-featured-title": "Featured Works",
-    "series-featured-desc": "An award-winning hackathon film, original anime works built from the ground up — worldbuilding, story, characters and film — a live-action wedding short film, and a short that layers hand-drawn animation over live-action seaside footage.",
+    "series-featured-desc": "An award-winning hackathon film and wedding film, original anime works built from the ground up — worldbuilding, story, characters and film — a Christmas animation MV, a live-action wedding short film, and a short that layers hand-drawn animation over live-action seaside footage.",
     "series-pennys-house-title": "Penny's House Series",
     "series-pennys-house-desc": "A 3DCG series about Penny, Stella and Gav sharing a house.<br>Vertical music videos and shorts, released under the BLANK ROOM label.",
     "series-nil-title": "NiL Series",
@@ -392,6 +399,7 @@
     "tl6-p": "Won the Horror Category Excellence Award at Super 30s Creation Cup 2026 (SousakuAI × Wan 3.0) — a first attempt at 3DCG found-footage horror, made as a Penny's House special.",
     "tl-talkback-p": "\"TALK BACK\" by TEAM ARS won the Arena Peak Japan Award and a Finalist Award at the AI film hackathon ARENA PEAK ASIA (TapNow × CreatorLabo × KlingAI). My first hackathon — I handled the screenplay and video generation.",
     "tl-crab-cm-p": "Won the Runner-up Grand Prix at the Nihon Chokuhan AI CM AWARD — one of ten snow-crab commercials made with the three of Penny's House, each told through a different kind of ad.",
+    "tl-two-candles-p": "Won the Heartfelt Category Award (video division) at Christmas Creation Cup 2026 (SousakuAI × MangamiAI) with an eight-and-a-half-minute wedding film drawing on my years as a wedding planner.",
     "contact": "For work inquiries and collaborations, feel free to DM me on X.",
     /* content:en:end */
   };

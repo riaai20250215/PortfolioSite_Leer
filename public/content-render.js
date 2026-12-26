@@ -352,9 +352,9 @@ function renderSeriesBlock(series, works, other = false, { limit = 0, assetPrefi
   const vertical = series.orientation === 'vertical';
   /* トップページは1行 (4枚) の表示域のまま。あふれたシリーズは横にスライドして残りを見せる */
   const slider = limit > 0 && works.length > limit;
-  const lead = !slider && (series.lead === true || (typeof series.lead === 'string' && series.lead === works[0].id));
+  const lead = !slider && series.columns !== 3 && (series.lead === true || (typeof series.lead === 'string' && series.lead === works[0].id));
   const leadPosts = lead ? renderWorkPosts(works[0]) : '';
-  const gridClass = ['works-grid', vertical ? 'vertical' : '', series.columns === 2 ? 'cols-2' : '', lead ? 'lead-first' : '',
+  const gridClass = ['works-grid', vertical ? 'vertical' : '', series.columns === 2 ? 'cols-2' : series.columns === 3 ? 'cols-3' : '', lead ? 'lead-first' : '',
     leadPosts ? 'lead-posts' : '', slider ? 'works-slider' : '']
     .filter(Boolean)
     .join(' ');
@@ -404,7 +404,7 @@ const WORKS_PAGE_HREF = 'works/';
 export function renderWorks(content, indent = '      ') {
   const { groups, rest } = groupWorks(content);
   const options = { limit: SERIES_LIMIT };
-  const blocks = groups.map(group => renderSeriesBlock(group.series, group.works, false, group.series.columns === 2 ? { limit: 0 } : options));
+  const blocks = groups.map(group => renderSeriesBlock(group.series, group.works, false, group.series.columns ? { limit: 0 } : options));
   if (rest.length) {
     if (groups.length) {
       blocks.push(renderSeriesBlock(OTHER_SERIES, rest, true, options));

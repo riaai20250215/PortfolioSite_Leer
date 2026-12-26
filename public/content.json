@@ -1,7 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-25",
   "news": [
+    {
+      "id": "news-two-candles",
+      "date": "2026-12-25",
+      "dateLabel": "2026.12",
+      "category": "AWARD",
+      "award": true,
+      "hidden": false,
+      "bodyJa": "ウェディングフィルム『Two candles』が、Christmas Creation Cup 2026（SousakuAI × MangamiAI）動画部門で<strong>「ハートフル・感動」部門賞</strong>を受賞しました。<a href=\"https://x.com/sousakuai/status/2136401580572483843\" target=\"_blank\" rel=\"noopener\">結果発表</a>・<a href=\"https://x.com/ria_aicreator/status/2136427037749600263\" target=\"_blank\" rel=\"noopener\">受賞のお知らせ</a>",
+      "bodyEn": "The wedding film \"Two candles\" won the <strong>Heartfelt Category Award</strong> in the video division of Christmas Creation Cup 2026 (SousakuAI × MangamiAI). <a href=\"https://x.com/sousakuai/status/2136401580572483843\" target=\"_blank\" rel=\"noopener\">Results</a> / <a href=\"https://x.com/ria_aicreator/status/2136427037749600263\" target=\"_blank\" rel=\"noopener\">Announcement</a>"
+    },
     {
       "id": "news-crab-cm-award",
       "date": "2026-12-12",
@@ -137,12 +147,12 @@
     {
       "id": "featured",
       "hidden": false,
-      "columns": 2,
+      "columns": 3,
       "kicker": "FEATURED",
       "titleJa": "代表作",
       "titleEn": "Featured Works",
-      "descJa": "受賞したハッカソンの作品、世界観・物語・キャラクターから映像まで一貫して作ったオリジナルのアニメ作品、実写のウェディングショートフィルム、そして実写の海辺に手描きアニメを重ねた短編。",
-      "descEn": "An award-winning hackathon film, original anime works built from the ground up — worldbuilding, story, characters and film — a live-action wedding short film, and a short that layers hand-drawn animation over live-action seaside footage.",
+      "descJa": "受賞したハッカソンの作品とウェディングフィルム、世界観・物語・キャラクターから映像まで一貫して作ったオリジナルのアニメ作品、クリスマスのアニメーションMV、実写のウェディングショートフィルム、そして実写の海辺に手描きアニメを重ねた短編。",
+      "descEn": "An award-winning hackathon film and wedding film, original anime works built from the ground up — worldbuilding, story, characters and film — a Christmas animation MV, a live-action wedding short film, and a short that layers hand-drawn animation over live-action seaside footage.",
       "links": [],
       "lead": "w-talkback"
     },
@@ -315,6 +325,58 @@
         {
           "labelKey": "lnk-post",
           "href": "https://x.com/ria_aicreator/status/2023005421657887051",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-two-candles",
+      "hidden": false,
+      "series": "featured",
+      "image": "assets/works/two-candles.jpg",
+      "imageAlt": "Two candles 寄り添う新郎新婦と題字のサムネイル",
+      "video": {
+        "src": "assets/works/two-candles/index.m3u8"
+      },
+      "badgeType": "award",
+      "badgeJa": "ハートフル・感動部門賞",
+      "badgeEn": "Heartfelt Category Award",
+      "metaJa": "2026 — WEDDING FILM (8分半)",
+      "metaEn": "2026 — WEDDING FILM (8.5 min)",
+      "title": "Two candles",
+      "descJa": "12月25日生まれの雪乃は、誕生日がいつもクリスマスに隠れてしまうのが、少し寂しかった。五年前のクリスマスの夜、閉店間際のケーキ屋で、最後のひとつに同時に手を伸ばした柊も、同じ誕生日だった。そして今日、ふたりはそろって三十歳になり、結婚式を迎える——。ウェディングプランナーとして働いていた経験を活かして作った、8分半のウェディングフィルム。Christmas Creation Cup 2026（SousakuAI × MangamiAI）動画部門「ハートフル・感動」部門賞受賞。",
+      "descEn": "Born on December 25, Yukino always felt a little lonely that her birthday was hidden behind Christmas. Five years ago on Christmas night, in a cake shop about to close, she and Shu reached for the last cake at the same moment — and it was his birthday too. Today they both turn thirty, and it is their wedding day. An eight-and-a-half-minute wedding film drawing on my years as a wedding planner. Winner of the Heartfelt Category Award (video division) at Christmas Creation Cup 2026 (SousakuAI × MangamiAI).",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2135695425147662774",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
+    {
+      "id": "w-advent-karendar",
+      "hidden": false,
+      "series": "featured",
+      "image": "assets/works/advent-karendar.jpg",
+      "imageAlt": "アドベント可憐ダー きみ行きの星 光るハートを持つ陽葵と柚のサムネイル",
+      "video": {
+        "src": "assets/works/advent-karendar/index.m3u8"
+      },
+      "badgeType": "default",
+      "badgeJa": "Christmas Creation Cup 2026 応募",
+      "badgeEn": "Christmas Creation Cup 2026 Entry",
+      "metaJa": "2026 — ANIMATION MV (3分9秒)",
+      "metaEn": "2026 — ANIMATION MV (3 min 9 sec)",
+      "title": "アドベント可憐ダー 〜きみ行きの星〜",
+      "descJa": "地球へも、月へも、プレゼントなら届けられる。なのに、すぐ隣にいるきみに「好き」の二文字が書けない。星の郵便局で働く陽葵と柚が、アドベントカレンダーの扉をひとつずつ開けながら、クリスマスへ近づいていく。小さな恋のときめきをオリジナル曲にのせた、アニメーションミュージックビデオ。Kling 4.5 Preview をメインに制作しました。",
+      "descEn": "They can deliver presents to the Earth and even to the Moon — yet Himari can't write the word \"love\" to the one right beside her. Himari and Yuzu work at a post office among the stars, opening the doors of an advent calendar one by one as Christmas draws near. An animated music video that sets the flutter of a small romance to an original song, made mainly with Kling 4.5 Preview.",
+      "links": [
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2135270489941754000",
           "labelJa": "作品ポストを見る →",
           "labelEn": "View post →"
         }
@@ -1035,6 +1097,15 @@
         "hidden": false,
         "bodyJa": "日本直販 AI CM AWARD「準グランプリ」受賞。Penny's House の3人で、同じカニの商品を毎回ちがう広告の型で見せる CM を10本制作した中の1本。",
         "bodyEn": "Won the Runner-up Grand Prix at the Nihon Chokuhan AI CM AWARD — one of ten snow-crab commercials made with the three of Penny's House, each told through a different kind of ad."
+      },
+      {
+        "id": "tl-two-candles",
+        "date": "2026.12",
+        "title": "Two candles 🏆",
+        "award": true,
+        "hidden": false,
+        "bodyJa": "Christmas Creation Cup 2026（SousakuAI × MangamiAI）動画部門「ハートフル・感動」部門賞受賞。元ウェディングプランナーの経験を活かした、8分半のウェディングフィルム。",
+        "bodyEn": "Won the Heartfelt Category Award (video division) at Christmas Creation Cup 2026 (SousakuAI × MangamiAI) with an eight-and-a-half-minute wedding film drawing on my years as a wedding planner."
       }
     ]
   },

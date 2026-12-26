@@ -24,6 +24,7 @@ const leadIndex = baseline.works.findIndex(work => work.id === 'w-talkback');
 const content = { ...baseline, works: [...baseline.works] };
 content.works.splice(leadIndex, 0, scheduled);
 const storedBody = JSON.stringify(content, null, 2);
+const twoColumns = data => ({ ...data, series: data.series.map(series => series.id === 'featured' ? { ...series, columns: 2 } : series) });
 const talkBackCard = /<article [^>]*data-work="w-talkback">[\s\S]*?<\/article>/;
 
 function makeEnv(stored = storedBody) {
@@ -169,7 +170,7 @@ test('トップと作品一覧で、公開時刻に TALK BACK の X 投稿がカ
   t.mock.method(Date, 'now', () => now);
   for (const render of [renderWorks, renderAllWorks]) {
     now = publication - 1;
-    const before = render(content);
+    const before = render(twoColumns(content));
     assert.match(before, /<div class="works-grid cols-2 lead-first lead-posts">/);
     assert.doesNotMatch(before.match(talkBackCard)?.[0] ?? '', /class="work-posts reveal"|class="work-post-note"/);
     const right = before.match(/<\/article>\s*<div class="work-posts reveal"[\s\S]*?(?=<article )/)?.[0] ?? '';
@@ -177,10 +178,10 @@ test('トップと作品一覧で、公開時刻に TALK BACK の X 投稿がカ
 
     now = publication;
     const html = render(content);
-    assert.match(html, /id="series-featured">[\s\S]*?<div class="works-grid cols-2">/);
+    assert.match(html, /id="series-featured">[\s\S]*?<div class="works-grid cols-3">/);
     assert.deepEqual(
-      [...html.matchAll(/data-work="([^"]+)"/g)].slice(0, 6).map(match => match[1]),
-      [scheduled.id, 'w-talkback', 'w2', 'w5', 'w-light-leak', 'w-she-said-yes']
+      [...html.matchAll(/data-work="([^"]+)"/g)].slice(0, 8).map(match => match[1]),
+      [scheduled.id, 'w-talkback', 'w2', 'w5', 'w-two-candles', 'w-advent-karendar', 'w-light-leak', 'w-she-said-yes']
     );
     const inside = html.match(talkBackCard)?.[0] ?? '';
     const note = inside.match(/<details class="work-details">[\s\S]*?<p class="work-desc"[^>]*>[^\n]*<\/p>\s*<p class="work-post-note">10\/18 受賞の報告：([^\n]+)<\/p>\s*<\/details>\s*<\/div>\s*<\/article>$/)?.[1];
@@ -215,7 +216,7 @@ test('シリーズの lead は true と false も引き続き使える', t => {
   t.mock.method(Date, 'now', () => publication);
   const featured = content.series.find(series => series.id === 'featured');
   for (const lead of [true, false]) {
-    const data = { ...content, series: content.series.map(series => series === featured ? { ...series, lead } : series) };
+    const data = { ...content, series: content.series.map(series => series === featured ? { ...series, columns: 2, lead } : series) };
     assert.deepEqual(validateContent(data), []);
     const html = renderWorks(data);
     assert.equal(html.includes('class="works-grid cols-2 lead-first"'), lead);

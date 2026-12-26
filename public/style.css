@@ -882,6 +882,7 @@ a.series-links-note:hover{ color: #dcd8e6; }
 .works-series-narrow{ max-width: 100%; margin-inline: auto; }
 /* 2本だけのシリーズ (代表作) は2列にして、1枚を大きく見せる */
 .works-grid.cols-2{ grid-template-columns: repeat(2, 1fr); }
+.works-grid.cols-3{ grid-template-columns: repeat(3, 1fr); }
 /* lead: 1枚目を上の段の真ん中に、ほかのカードと同じ幅で1枚だけ置く (代表作の TALK BACK。2026-10-20) */
 .works-grid.cols-2.lead-first > .work-card:first-child{
   grid-column: 1 / -1;
@@ -1273,13 +1274,15 @@ a.series-links-note:hover{ color: #dcd8e6; }
   .links-grid{ grid-template-columns: repeat(2, 1fr); }
   /* 横長サムネは2列、縦型は3列 (2列だと1枚が大きくなりすぎる) */
   .works-grid{ grid-template-columns: repeat(2, 1fr); --works-per-view: 2; }
+  .works-grid.cols-3{ grid-template-columns: repeat(2, 1fr); }
   .works-grid.vertical{ grid-template-columns: repeat(3, 1fr); --works-per-view: 3; }
 }
 
 /* スマホ幅: 作品は1列 */
 @media (max-width: 640px){
   .works-grid,
-  .works-grid.cols-2{ grid-template-columns: 1fr; }
+  .works-grid.cols-2,
+  .works-grid.cols-3{ grid-template-columns: 1fr; }
   .works-grid.cols-2.lead-first > .work-card:first-child{ width: 100%; }
   /* スマホは投稿を横にスライド (次の投稿の端を少し見せて、横に続くことを伝える) */
   .works-grid.cols-2.lead-posts > .work-posts{ grid-template-columns: repeat(3, 84%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
