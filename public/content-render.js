@@ -237,7 +237,7 @@ function renderWorkCard(work, level = 3, { assetPrefix = '', inlinePosts = true 
      閉じている間はカードの高さが揃う。開閉ラベルの出し分けは style.css 側。 */
   if (work.descJa) {
     lines.push(
-      '    <details class="work-details">',
+      `    <details class="work-details"${work.detailsOpen === true ? ' open' : ''}>`,
       '      <summary class="work-toggle">',
       '        <span class="work-toggle-open" data-i18n="t-more">詳細を見る</span>',
       '        <span class="work-toggle-close" data-i18n="t-less">閉じる</span>',

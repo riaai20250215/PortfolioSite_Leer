@@ -180,8 +180,8 @@ test('トップと作品一覧で、公開時刻に TALK BACK の X 投稿がカ
     const html = render(content);
     assert.match(html, /id="series-featured">[\s\S]*?<div class="works-grid cols-3">/);
     assert.deepEqual(
-      [...html.matchAll(/data-work="([^"]+)"/g)].slice(0, 8).map(match => match[1]),
-      [scheduled.id, 'w-talkback', 'w2', 'w5', 'w-two-candles', 'w-advent-karendar', 'w-light-leak', 'w-she-said-yes']
+      [...html.matchAll(/data-work="([^"]+)"/g)].slice(0, 9).map(match => match[1]),
+      ['w-leer-2026', scheduled.id, 'w-talkback', 'w2', 'w5', 'w-two-candles', 'w-advent-karendar', 'w-light-leak', 'w-she-said-yes']
     );
     const inside = html.match(talkBackCard)?.[0] ?? '';
     const note = inside.match(/<details class="work-details">[\s\S]*?<p class="work-desc"[^>]*>[^\n]*<\/p>\s*<p class="work-post-note">10\/18 受賞の報告：([^\n]+)<\/p>\s*<\/details>\s*<\/div>\s*<\/article>$/)?.[1];

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-31",
   "news": [
     {
       "id": "news-two-candles",
@@ -145,6 +145,14 @@
   ],
   "series": [
     {
+      "id": "showreel",
+      "hidden": false,
+      "kicker": "SHOWREEL",
+      "titleJa": "2026年の作品まとめ",
+      "titleEn": "2026 Showreel",
+      "links": []
+    },
+    {
       "id": "featured",
       "hidden": false,
       "columns": 3,
@@ -239,6 +247,36 @@
     }
   ],
   "works": [
+    {
+      "id": "w-leer-2026",
+      "hidden": false,
+      "series": "showreel",
+      "image": "assets/works/leer-2026.jpg",
+      "imageAlt": "LEER 2026 全58作品 虹色の髪の少女のキービジュアル",
+      "video": {
+        "src": "assets/works/leer-2026/index.m3u8"
+      },
+      "metaJa": "2026 — SHOWREEL (2分6秒)",
+      "metaEn": "2026 — SHOWREEL (2 min 6 sec)",
+      "title": "LEER 2026",
+      "detailsOpen": true,
+      "descJa": "2026年に作ったAI作品、全58本のまとめです。アニメ、MV、CM、ショートフィルム。8つの作品で賞や選出をいただいた1年を、2分にぎゅっと詰めこみました。",
+      "descEn": "All 58 AI works I made in 2026: anime, music videos, commercials and short films. A year in which eight works received awards or selections, packed into two minutes.",
+      "links": [
+        {
+          "labelKey": "lnk-yt",
+          "labelJa": "YouTubeで観る →",
+          "labelEn": "Watch on YouTube →",
+          "href": "https://youtu.be/7hlGZbo9cN0"
+        },
+        {
+          "labelKey": "lnk-post",
+          "href": "https://x.com/ria_aicreator/status/2138417350563049705",
+          "labelJa": "作品ポストを見る →",
+          "labelEn": "View post →"
+        }
+      ]
+    },
     {
       "id": "w-talkback",
       "hidden": false,
